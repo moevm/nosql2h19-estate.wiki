@@ -1,0 +1,1 @@
+[Ссылка на макет в app.moqups.com](https://app.moqups.com/FnucFLq1mF/view)
