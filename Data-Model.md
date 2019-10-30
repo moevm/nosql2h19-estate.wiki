@@ -63,4 +63,8 @@
 db.getCollection("Estate").insertOne({"owner" : DBRef("FullName", ObjectId ("5db5d3eb2bb3832974fb2610")), "city" : "St. Petersburg", "address" : "Volodarsky Avenue 23 Building 10", "country": "Russia", "article_id: DBRef("Article": ObjectId ("5db5d3eb2bb383232ss74fb2611")), "year_built": "2000", "square": 100, "type_house": "penthouse", "is_primary": 1, "layout": "new", "price": 100000}); 
 2. Запрос на добавление статьи в закладки:
 
-db.getCollection("Users").update( { name: “joe” } , { $push: { bookmarks: { id: “5db5d3eb342b3832974fb2610” } } } );
+db.getCollection("Users").update({ name: “joe”}, {$push: {bookmarks: {id: “5db5d3eb342b3832974fb2610”}}});
+
+3. Запрос на вывод списка недвижимостей из определенного города:
+
+db.getCollection("Estate").find({city: “St. Petersburg”}});
