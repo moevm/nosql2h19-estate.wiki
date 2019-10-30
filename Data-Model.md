@@ -49,25 +49,25 @@
 
 Объём документа Estate: 12 B + 20 B + 20 B + 20 B + 22 В + 44 В + 14 B + 4 B + 18 B + 8 B + 4 B + 12 B + 1 B + 14 B = 213 B
 
-Размер связи
+Пусть N - количество пользователей, M - количество недвижимостей
 
-**Чистый объем** : 155 В + S * 148 В + 213 В = 368 В + S * 148 В
+**Чистый объем** : (155 В + S * 148 В) * N + 213 В * M
 
-**Фактический объем** : 155 В + S * 160 В + 213 В + 32 В * 2 = 432 В + S * 160 В
+**Фактический объем** : (155 В + S * 160 В) * N + 213 В * M + 32 В * 2
 
-**Избыточность модели** : (368 В + S * 148 В) / (432 В + S * 160 В)
+**Избыточность модели** : ((155 В + S * 148 В) * N + 213 В * M) / ((155 В + S * 160 В) * N + 213 В * M + 32 В * 2)
 ### Описание запросов к нереляционной модели данных
 1. Запрос на добавление новой недвижимости:
 
-db.getCollection("Estate").insertOne({"owner" : {"first_name": 'Nik', "second_name": "Ivanov", "middle_name": "Ivanovich", "number": "89117455467", "email":"test@google.com"}, "city" : "St. Petersburg", "address" : "Volodarsky Avenue 23 Building 10", "country": "Russia", "article": DBRef("Article": ObjectId ("5db5d3eb2bb383232ss74fb2611")), "year_built": "2000", "square": 100, "type_house": "penthouse", "is_primary": 1, "layout": "new", "price": 100000}); 
+`db.getCollection("Estate").insertOne({"owner" : {"first_name": "Nik", "second_name": "Ivanov", "middle_name": "Ivanovich", "number": "89117455467", "email": "test@google.com"}, "city" : "St. Petersburg", "address" : "Volodarsky Avenue 23 Building 10", "country": "Russia", "article": DBRef("Article": ObjectId ("5db5d3eb2bb383232ss74fb2611")), "year_built": 2000, "square": 100, "type_house": "penthouse", "is_primary": 1, "layout": "new", "price": 100000}); `
 
 2. Запрос на добавление статьи в закладки:
 
-db.getCollection("Users").update({ name: “joe”}, {$push: {bookmarks: {id: “5db5d3eb342b3832974fb2610”}}});
+`db.getCollection("Users").update({ name: “joe”}, {$push: {bookmarks: {id: “5db5d3eb342b3832974fb2610”}}});`
 
 3. Запрос на вывод списка недвижимостей из определенного города:
 
-db.getCollection("Estate").find({city: “St. Petersburg”}});
+`db.getCollection("Estate").find({city: “St. Petersburg”}});`
 
 ## Модель данных SQL
 ###  Графическое представление
@@ -111,7 +111,39 @@ db.getCollection("Estate").find({city: “St. Petersburg”}});
 5. Таблица Type_house содержит следующие поля:
 * **id** - уникальный идентификатор типа недвижимости. Тип - int. V = 4 B.
 * **name** - имя типа. Тип - string. V = 2 B * 10 = 20 В.
-5. Таблица Roles содержит следующие поля:
+6. Таблица Roles содержит следующие поля:
 * **id** - уникальный идентификатор роли. Тип - int. V = 4 B.
 * **name** - имя статьи. Тип - string. V = 2 B * 10 = 20 В.
 * **description** - описание роли. Тип - string. V = 2 B * 20 = 40 В.
+
+Объём записи в таблице users: 4 B + 20 B + 20 B + 20 B + 44 B + 30 B + 4 B = 142 B
+
+Объём записи в таблице estate: 4 B + 20 B + 20 B + 20 B + 22 B + 44 B + 4 B + 14 B + 18 B + 4 B + 8 B + 4 B + 4 B + 1 B + 4 B = 191 B
+
+Объём записи в таблице article: 4 B + 40 B + 100 B + 8 B = 152 B
+
+Объём записи в таблице layout: 4 B + 20 B = 24 B
+
+Объём записи в таблице type_house: 4 B + 20 B = 24 B
+
+Объём записи в таблице roles: 4 B + 20 B + 40 B = 64 B
+
+Пусть N - количество пользователей, M - количество недвижимостей, S - количество закладок пользователя
+
+**Чистый объем** : (142 B + 64 B) * N + (191 B + 24 B + 24 B + 152 B) * M + 152 B * S
+
+**Фактический объем** : (142 B + 64 B) * N + (191 B + 24 B + 24 B + 152 B) * M + 152 B * S + 32 В * 5
+
+**Избыточность модели** : ((142 B + 64 B) * N + (191 B + 24 B + 24 B + 152 B) * M + 152 B * S) / ((142 B + 64 B) * N + (191 B + 24 B + 24 B + 152 B) * M + 152 B * S + 32 В * 5)
+### Описание запросов к нереляционной модели данных
+1. Запрос на добавление новой недвижимости:
+
+`INSERT INTO estate VALUES (1, "St. Petersburg", "Volodarsky Avenue 23 Building 10", "Russia", "Nik", "Ivanov", "Ivanovich", "89117455467", "test@google.com", 1, 100000, 2000, 100, 1, 1, 1);`
+
+2. Запрос на добавление статьи в закладки:
+
+`INSERT INTO article VALUES (1, "New Estate", "Amazing estate for students", "2017-10-10", 1);`
+
+3. Запрос на вывод списка недвижимостей из определенного города:
+
+`SELECT column_list FROM table_name WHERE  city = “St. Petersburg”`
