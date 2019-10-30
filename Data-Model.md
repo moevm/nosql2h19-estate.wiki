@@ -56,3 +56,6 @@
 **Фактический объем** : 83 В + 60 В + S * 148 В + 101 В + 60 В + 148 В + 32 В * 4 = 580 В + S * 148 В
 
 **Избыточность модели** : (452 В + S * 148 В) / (580 В + S * 148 В)
+### Описание запросов к нереляционной модели данных
+1. Запрос на добавление новой недвижимости
+db.getCollection("Estate").insertOne({"owner" : DBRef("FullName", ObjectId ("5db5d3eb2bb3832974fb2610")), "city" : "St. Petersburg", "address" : "Volodarsky Avenue 23 Building 10", "country": "Russia", "article_id: DBRef("Article": ObjectId ("5db5d3eb2bb383232ss74fb2611")), "year_built": "2000", "square": 100, "type_house": "penthouse", "is_primary": 1, "layout": "new", "price": 100000}); 
