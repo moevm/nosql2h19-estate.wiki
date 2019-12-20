@@ -1,3 +1,4 @@
+# Instruction for work with app
 1.	Скачать проект из репозитория с помощью команды «git clone https://github.com/moevm/nosql2h19-estate».
 2.	Установить MongoDB PHP driver https://www.php.net/manual/en/mongodb.installation.php.
 3.	Установить все зависимости composer с помощью команды "composer install".
